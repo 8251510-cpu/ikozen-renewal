@@ -797,6 +797,20 @@ document.addEventListener("DOMContentLoaded", function () {
       startExtraAuto();
     });
 
+    // 추가 혜택 좌우 버튼
+    const extraPrev = extraViewport.querySelector(".extra-benefit-prev");
+    const extraNext = extraViewport.querySelector(".extra-benefit-next");
+
+    extraPrev?.addEventListener("click", function () {
+      moveExtraSlide(-1);
+      startExtraAuto();
+    });
+
+    extraNext?.addEventListener("click", function () {
+      moveExtraSlide(1);
+      startExtraAuto();
+    });
+
     // 초기 위치 설정
     updateExtraSlider(false);
     startExtraAuto();
