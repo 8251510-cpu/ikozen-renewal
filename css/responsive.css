@@ -1207,40 +1207,41 @@
 
   /* 플로팅 메뉴 위치 */
   .floating-quick {
-    right: 5px;
-    bottom: calc(5px + env(safe-area-inset-bottom, 0px));
+    right: 13px;
+    bottom: calc(17px + env(safe-area-inset-bottom, 0px));
     gap: 6px;
   }
 
   /* 상담 메뉴 캡슐 */
   .floating-capsule {
-    width: 54px;
-    padding: 8px 4px;
+    width: 57px;
+    padding: 11px 4px;
     border-radius: 30px;
   }
 
   /* 가운데 구분선 */
   .floating-inquiry {
-    margin-top: 5px;
-    padding-top: 5px;
+    margin-top: 6px;
+    padding-top: 6px;
   }
 
   /* 상담 버튼 */
   .floating-icon {
     min-height: 44px;
-    gap: 3px;
+    gap: 4px;
   }
 
 
   /* 상담 아이콘 이미지 */
   .floating-icon img {
-    width: 23px;
-    height: 23px;
+    width: 25px;
+    height: 25px;
   }
 
   /* 상담 버튼 텍스트 */
-  .floating-icon span {
-    font-size: 10px;
+  .floating-top {
+    width: 55px;
+    height: 55px;
   }
 
   /* 모바일에서는 팝업 숨김 */
@@ -1255,8 +1256,8 @@
   }
 
   .floating-top svg {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
   }
 
   .desktop-member {
