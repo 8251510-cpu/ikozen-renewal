@@ -1214,27 +1214,28 @@
 
   /* 상담 메뉴 캡슐 */
   .floating-capsule {
-    width: 60px;
-    padding: 14px 5px;
-    border-radius: 35px;
+    width: 54px;
+    padding: 8px 4px;
+    border-radius: 30px;
   }
 
   /* 가운데 구분선 */
   .floating-inquiry {
-    margin-top: 8px;
-    padding-top: 8px;
+    margin-top: 5px;
+    padding-top: 5px;
   }
 
   /* 상담 버튼 */
   .floating-icon {
     min-height: 44px;
-    gap: 4px;
+    gap: 3px;
   }
+
 
   /* 상담 아이콘 이미지 */
   .floating-icon img {
-    width: 26px;
-    height: 26px;
+    width: 23px;
+    height: 23px;
   }
 
   /* 상담 버튼 텍스트 */
@@ -1249,13 +1250,13 @@
 
   /* TOP 버튼 */
   .floating-top {
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
   }
 
   .floating-top svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
   }
 
   .desktop-member {
