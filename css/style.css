@@ -1478,6 +1478,7 @@ select {
 
 /* 슬라이더 */
 .extra-benefit-viewport {
+  position: relative;
   width: 100%;
   overflow: hidden;
   border-radius: 24px;
@@ -1503,6 +1504,66 @@ select {
 
 .extra-benefit-slide img {
   height: auto;
+}
+
+/* 추가 혜택 슬라이드 좌우 버튼 */
+.extra-benefit-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+/* 기존 SVG 화살표 활용 */
+.extra-benefit-arrow-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background-color: #fff;
+  -webkit-mask: url('../images/icons/arrow-down.svg') center / contain no-repeat;
+  mask: url('../images/icons/arrow-down.svg') center / contain no-repeat;
+}
+
+/* 이전 버튼 */
+.extra-benefit-prev {
+  left: 10px;
+}
+
+.extra-benefit-prev .extra-benefit-arrow-icon {
+  transform: rotate(90deg);
+}
+
+/* 다음 버튼 */
+.extra-benefit-next {
+  right: 10px;
+}
+
+.extra-benefit-next .extra-benefit-arrow-icon {
+  transform: rotate(-90deg);
+}
+
+/* 마우스 오버 및 키보드 조작 시 노출 */
+.extra-benefit-viewport:hover .extra-benefit-arrow,
+.extra-benefit-arrow:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.extra-benefit-arrow:hover {
+  background: rgba(0, 0, 0, 0.65);
 }
 
 /* =========================
