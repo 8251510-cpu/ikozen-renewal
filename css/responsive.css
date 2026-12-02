@@ -1207,8 +1207,8 @@
 
   /* 플로팅 메뉴 위치 */
   .floating-quick {
-    right: 22px;
-    bottom: 30px;
+    right: 5px;
+    bottom: calc(5px + env(safe-area-inset-bottom, 0px));
     gap: 6px;
   }
 
