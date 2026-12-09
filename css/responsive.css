@@ -522,6 +522,12 @@
     white-space: nowrap;
   }
 
+  /* 모바일 퀵메뉴 색상 비교용 */
+  .quick-menu-mobile> :nth-child(n+4) .quick-menu-circle {
+    background: #fff0e8;
+    border-color: #f5c8b0;
+  }
+
 
   /* =========================
    MEMBERSHIP - MOBILE

@@ -663,6 +663,13 @@ select {
   transition: transform .2s ease;
 }
 
+/* PC 퀵메뉴 색상 비교용 */
+.quick-menu-pc> :nth-child(n+5) .quick-menu-circle {
+  background: #fff0e8;
+  border-color: #f5c8b0;
+}
+
+
 /* 아이콘 이미지 */
 .quick-menu-circle img {
   display: block;
