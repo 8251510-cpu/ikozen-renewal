@@ -506,7 +506,6 @@ document.addEventListener("DOMContentLoaded", function () {
   initHeroSlider();
 
 
-
   /* =========================
      RECOMMEND SLIDER
   ========================= */
@@ -515,118 +514,187 @@ document.addEventListener("DOMContentLoaded", function () {
   const recommendTrack = document.querySelector(
     ".recommend-viewport > .recommend-track"
   );
+
   const recommendCards = recommendTrack
     ? [...recommendTrack.querySelectorAll(".recommend-card")]
     : [];
+
   const recommendPrev = document.querySelector(".recommend-prev");
   const recommendNext = document.querySelector(".recommend-next");
 
   if (
     recommendViewport &&
     recommendTrack &&
-    recommendCards.length &&
+    recommendCards.length > 4 &&
     recommendPrev &&
     recommendNext
   ) {
-    let recommendIndex = 0;
 
-    function updateRecommendSlider() {
+    const recommendCount = recommendCards.length;
+    const recommendInterval = 2500;
+    const cloneCount = 4;
 
-      // 화면에 실제로 표시할 카드 수
-      const visibleCount = window.innerWidth <= 768 ? 2 : 4;
-      const maxIndex = Math.max(0, recommendCards.length - visibleCount);
-
-      // 이동 범위 제한
-      recommendIndex = Math.max(0, Math.min(recommendIndex, maxIndex));
-
-      // 실제 카드 위치를 기준으로 이동 거리 계산
-      const moveX =
-        recommendCards[recommendIndex].offsetLeft -
-        recommendCards[0].offsetLeft;
-
-      recommendTrack.style.transform = `translate3d(-${moveX}px, 0, 0)`;
-    }
-
-    // 자동 슬라이드 간격 (4초)
-    const recommendInterval = 4000;
+    let recommendIndex = cloneCount;
     let recommendTimer;
+    let recommendTransitionTimer;
+    let isRecommendAnimating = false;
+    let isRecommendHovered = false;
 
-    // 다음 카드로 한 칸 이동
-    function moveRecommendNext() {
+
+    // 무한 순환을 위한 앞뒤 복제 카드 생성
+    const firstClones = recommendCards
+      .slice(0, cloneCount)
+      .map(card => card.cloneNode(true));
+
+    const lastClones = recommendCards
+      .slice(-cloneCount)
+      .map(card => card.cloneNode(true));
+
+    recommendTrack.prepend(...lastClones);
+    recommendTrack.append(...firstClones);
+
+    const allRecommendCards = [
+      ...recommendTrack.querySelectorAll(".recommend-card")
+    ];
+
+
+    // 현재 슬라이드 위치 업데이트
+    function updateRecommendSlider(animate = true) {
+
+      recommendTrack.style.transition = animate
+        ? "transform 0.5s ease"
+        : "none";
+
+      const moveX =
+        allRecommendCards[recommendIndex].getBoundingClientRect().left -
+        allRecommendCards[0].getBoundingClientRect().left;
+
+      recommendTrack.style.transform =
+        `translate3d(-${moveX}px, 0, 0)`;
+
       const visibleCount = window.innerWidth <= 768 ? 2 : 4;
-      const maxIndex = Math.max(0, recommendCards.length - visibleCount);
 
-      // 마지막 위치에 도달하면 처음으로 돌아가기
-      recommendIndex = recommendIndex >= maxIndex ? 0 : recommendIndex + 1;
+      allRecommendCards.forEach((card, index) => {
+        const visible =
+          index >= recommendIndex &&
+          index < recommendIndex + visibleCount;
 
-      updateRecommendSlider();
+        card.inert = !visible;
+        card.setAttribute("aria-hidden", String(!visible));
+      });
     }
 
-    // 자동 슬라이드 시작
+
+    // 한 칸씩 이동
+    function moveRecommendSlide(direction) {
+
+      if (isRecommendAnimating) return;
+
+      isRecommendAnimating = true;
+      recommendIndex += direction;
+
+      updateRecommendSlider(true);
+
+      recommendTransitionTimer = setTimeout(function () {
+
+        // 마지막 카드 이후 첫 번째 카드로 연결
+        if (recommendIndex >= recommendCount + cloneCount) {
+          recommendIndex -= recommendCount;
+          updateRecommendSlider(false);
+        }
+
+        // 첫 번째 카드 이전 마지막 카드로 연결
+        else if (recommendIndex < cloneCount) {
+          recommendIndex += recommendCount;
+          updateRecommendSlider(false);
+        }
+
+        void recommendTrack.offsetWidth;
+
+        isRecommendAnimating = false;
+
+      }, 550);
+    }
+
+
+    // 자동 슬라이드
     function startRecommendAuto() {
+
       clearInterval(recommendTimer);
 
+      if (isRecommendHovered) return;
+
       recommendTimer = setInterval(function () {
-        moveRecommendNext();
+        moveRecommendSlide(1);
       }, recommendInterval);
     }
 
-    // 자동 슬라이드 재시작
-    function resetRecommendAuto() {
-      startRecommendAuto();
-    }
 
     // 이전 버튼
     recommendPrev.addEventListener("click", function () {
-      const visibleCount = window.innerWidth <= 768 ? 2 : 4;
-      const maxIndex = Math.max(0, recommendCards.length - visibleCount);
-
-      recommendIndex = recommendIndex <= 0 ? maxIndex : recommendIndex - 1;
-
-      updateRecommendSlider();
-      resetRecommendAuto();
-    });
-
-    // 다음 버튼
-    recommendNext.addEventListener("click", function () {
-      moveRecommendNext();
-      resetRecommendAuto();
-    });
-
-    // 화면 크기 변경
-    window.addEventListener("resize", function () {
-      recommendIndex = 0;
-      updateRecommendSlider();
-      resetRecommendAuto();
-    });
-
-    // 마우스를 올리면 자동 슬라이드 일시정지
-    recommendViewport.addEventListener("mouseenter", function () {
-      clearInterval(recommendTimer);
-    });
-
-    // 마우스를 떼면 자동 슬라이드 재시작
-    recommendViewport.addEventListener("mouseleave", function () {
+      moveRecommendSlide(-1);
       startRecommendAuto();
     });
 
+
+    // 다음 버튼
+    recommendNext.addEventListener("click", function () {
+      moveRecommendSlide(1);
+      startRecommendAuto();
+    });
+
+
+    // 화면 크기 변경
+    window.addEventListener("resize", function () {
+
+      clearTimeout(recommendTransitionTimer);
+
+      recommendIndex =
+        ((recommendIndex - cloneCount + recommendCount)
+          % recommendCount) + cloneCount;
+
+      isRecommendAnimating = false;
+
+      updateRecommendSlider(false);
+      startRecommendAuto();
+    });
+
+
+    // 마우스를 올리면 자동 슬라이드 일시정지
+    recommendViewport.addEventListener("mouseenter", function () {
+      isRecommendHovered = true;
+      clearInterval(recommendTimer);
+    });
+
+
+    // 마우스를 떼면 자동 슬라이드 재시작
+    recommendViewport.addEventListener("mouseleave", function () {
+      isRecommendHovered = false;
+      startRecommendAuto();
+    });
+
+
     // 초기 실행
-    updateRecommendSlider();
+    updateRecommendSlider(false);
     startRecommendAuto();
+
 
     // 추천시설 드래그 및 스와이프
     enableSliderDrag(
       recommendViewport,
       function () {
-        recommendNext.click();
+        moveRecommendSlide(1);
+        startRecommendAuto();
       },
       function () {
-        recommendPrev.click();
+        moveRecommendSlide(-1);
+        startRecommendAuto();
       },
       function () {
         return "x";
       }
     );
+
   }
 
   /* =========================
@@ -673,7 +741,7 @@ document.addEventListener("DOMContentLoaded", function () {
       try {
         await navigator.clipboard.writeText(inviteUrl);
 
-        const originalText = copyShareButton.textContent;
+        const originalText = "링크 복사";
         copyShareButton.textContent = "복사 완료!";
 
         setTimeout(function () {
@@ -932,4 +1000,96 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
   });
+
+  /* =========================
+   PARTNERS 무한 슬라이드
+========================= */
+
+  document.querySelectorAll(".partners-track").forEach(track => {
+
+    const items = [...track.children];
+
+    // 무한 슬라이드를 위한 종목 복제
+    items.forEach(item => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+
+    // 일정한 이동 속도 설정
+    function updatePartnersMarquee() {
+      const distance = (track.scrollWidth + 12) / 2;
+      const speed = 40;
+      const duration = distance / speed;
+
+      track.style.animation =
+        `partnersMarquee ${duration}s linear infinite`;
+    }
+
+    updatePartnersMarquee();
+
+    window.addEventListener("resize", updatePartnersMarquee);
+
+    document.fonts.ready.then(updatePartnersMarquee);
+
+  });
+
+  /* =========================
+   ABOUT iKOZEN 숫자 카운트업
+========================= */
+
+  const aboutStats = document.querySelector(".about-stats");
+  const aboutNumbers = document.querySelectorAll(".about-number");
+
+  if (
+    aboutStats &&
+    aboutNumbers.length &&
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+
+    function animateAboutNumber(element) {
+      const target = Number(element.dataset.target);
+      const duration = 1500;
+      const startTime = performance.now();
+
+      function updateNumber(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        // 마지막으로 갈수록 부드럽게 감속
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(target * eased);
+
+        element.textContent = current.toLocaleString("ko-KR") + "+";
+
+        if (progress < 1) {
+          requestAnimationFrame(updateNumber);
+        } else {
+          element.textContent = target.toLocaleString("ko-KR") + "+";
+        }
+      }
+
+      requestAnimationFrame(updateNumber);
+    }
+
+    const aboutObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+
+          aboutNumbers.forEach(number => {
+            animateAboutNumber(number);
+          });
+
+          // 최초 진입 시 한 번만 실행
+          aboutObserver.disconnect();
+        }
+      });
+    }, {
+      threshold: 0.3
+    });
+
+    aboutObserver.observe(aboutStats);
+  }
+
 });

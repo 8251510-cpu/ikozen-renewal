@@ -81,7 +81,7 @@
 
             <!-- 5열: 마이페이지 -->
             <div class="mega-column">
-              <a href="https://www.ikozen.com/mypage/memberinfo.html">회원정보변경</a>
+              <a href="https://www.ikozen.com/mypage/memberinfo.html">회원정보</a>
               <a href="https://www.ikozen.com/mypage/membership.html">멤버십관리</a>
               <a href="https://www.ikozen.com/mypage/uselist.html">내역조회</a>
               <a href="https://www.ikozen.com/mypage/cpnlist.html">쿠폰함</a>
@@ -134,27 +134,23 @@
       ========================= -->
       <div class="mobile-header-actions">
 
-        <!-- 검색 -->
+        <!-- 검색
         <a href="https://www.ikozen.com/main/search.html" class="mobile-search-btn" aria-label="검색">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="7" />
             <path d="M16 16L22 22" />
           </svg>
-        </a>
+        </a>-->
 
         <!-- 로그인 상태 (로그아웃 버튼)
         <button type="button" class="mobile-logout-btn" aria-label="로그아웃">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M16 3H20Q22 3 22 5V19Q22 21 20 21H16" />
-            <path d="M3 12H15M10 7L15 12L10 17" />
-          </svg>
-        </button>
--->
+          <img src="./images/icons/logo-logout.svg" alt="">
+        </button>-->
 
 
-        <!-- 비로그인 상태 -->
+        <!-- 비로그인 상태-->
         <a href="https://www.ikozen.com/member/login.html" class="mobile-login-btn" aria-label="로그인">
-          <img src="./images/icons/logo-login.svg" alt="">
+          로그인
         </a>
 
         <!-- 전체 메뉴 -->
@@ -297,7 +293,7 @@
         </button>
 
         <div class="mobile-submenu">
-          <a href="https://www.ikozen.com/mypage/memberinfo.html">회원정보변경</a>
+          <a href="https://www.ikozen.com/mypage/memberinfo.html">회원정보</a>
           <a href="https://www.ikozen.com/mypage/membership.html">멤버십관리</a>
           <a href="https://www.ikozen.com/mypage/uselist.html">내역조회</a>
           <a href="https://www.ikozen.com/mypage/cpnlist.html">쿠폰함</a>
@@ -412,44 +408,31 @@
 
         </div>
 
-        <!-- 슬라이드 6 -->
-        <div class="hero-slide">
+      </div>
 
-          <div class="hero-pc">
-            <img class="hero-background" src="./images/banner/banner-pc-06.png" alt="">
-            <img class="hero-copy" src="./images/banner/banner-pc-06-1.png" alt="">
-          </div>
-
-          <div class="hero-mobile">
-            <img src="./images/banner/banner-m-06.png" alt="">
-          </div>
+      <!-- 페이지 버튼: JavaScript에서 자동 생성 -->
+      <div class="hero-pagination" id="heroPagination"></div>
 
 
-        </div>
-
-        <!-- 페이지 버튼: JavaScript에서 자동 생성 -->
-        <div class="hero-pagination" id="heroPagination"></div>
-
-
-        <!-- PC 검색창 개발팀 연동 필요
+      <!-- PC 검색창 개발팀 연동 필요
   1. 통합검색 기능 연동
   2. 검색어 전달 및 검색 결과 페이지 이동
   3. 검색 버튼 클릭 및 Enter 키 입력 시 검색 실행
 -->
-        <form class="hero-search hero-search-pc" role="search">
-          <div class="hero-search-inner">
+      <form class="hero-search hero-search-pc" role="search">
+        <div class="hero-search-inner">
 
-            <div class="hero-search-input">
-              <span class="search-icon" aria-hidden="true"></span>
-              <input type="search" name="keyword" placeholder="어떤 시설을 찾고 계신가요?" aria-label="시설 검색어">
-            </div>
-
-            <button type="submit" class="hero-search-btn">
-              통합검색
-            </button>
-
+          <div class="hero-search-input">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input type="search" name="keyword" placeholder="어떤 시설을 찾고 계신가요?" aria-label="시설 검색어">
           </div>
-        </form>
+
+          <button type="submit" class="hero-search-btn">
+            통합검색
+          </button>
+
+        </div>
+      </form>
 
     </section>
 
@@ -632,12 +615,12 @@
               <!-- PC 혜택 -->
               <ul class="membership-benefits membership-benefits-pc">
                 <li>19그룹(월 19,000원)부터<br> 150그룹(월 150,000원)까지</li>
-                <li>전국 3,000여 개의 제휴<br> 스포츠시설 이용</li>
+                <li>전국 4,000여 개의 제휴<br> 스포츠시설 이용</li>
               </ul>
 
               <!-- 모바일 혜택 -->
               <p class="membership-benefit-mobile">
-                전국 3,000여 개의 제휴 스포츠시설 이용
+                전국 4,000여 개의 제휴 스포츠시설 이용
               </p>
 
             </div>
@@ -913,36 +896,47 @@
         </div>
 
         <!-- PC 전용 카테고리 -->
-        <div class="partners-categories partners-categories-pc">
-          <div class="partners-category">헬스</div>
-          <div class="partners-category">사우나</div>
-          <div class="partners-category">수영</div>
+        <!-- 제휴시설 종목 무한 슬라이드 -->
+        <div class="partners-categories">
 
-          <div class="partners-category">스크린골프</div>
-          <div class="partners-category">실내골프</div>
-          <div class="partners-category">실외골프</div>
+          <!-- 윗줄 : 오른쪽 방향 -->
+          <div class="partners-marquee">
+            <div class="partners-track">
+              <div class="partners-category">헬스</div>
+              <div class="partners-category">실내골프연습장</div>
+              <div class="partners-category">필라테스</div>
+              <div class="partners-category">수영</div>
+              <div class="partners-category">영화</div>
+              <div class="partners-category">요가</div>
+              <div class="partners-category">골프존파크</div>
+              <div class="partners-category">볼링</div>
+              <div class="partners-category">카페</div>
+              <div class="partners-category">점핑</div>
+              <div class="partners-category">클라이밍</div>
+              <div class="partners-category">편의점</div>
+              <div class="partners-category">골프장</div>
+            </div>
+          </div>
 
-          <div class="partners-category">필라테스</div>
-          <div class="partners-category">요가</div>
-          <div class="partners-category">바레</div>
-
-          <div class="partners-category partners-category-purple">영화</div>
-          <div class="partners-category partners-category-purple">카페</div>
-          <div class="partners-category partners-category-purple">생활</div>
+          <!-- 아랫줄 : 왼쪽 방향 -->
+          <div class="partners-marquee">
+            <div class="partners-track">
+              <div class="partners-category">사우나</div>
+              <div class="partners-category">스크린골프</div>
+              <div class="partners-category">바레</div>
+              <div class="partners-category">실외골프연습장</div>
+              <div class="partners-category">베이커리</div>
+              <div class="partners-category">파크골프스크린</div>
+              <div class="partners-category">탁구</div>
+              <div class="partners-category">테마파크</div>
+              <div class="partners-category">등산</div>
+              <div class="partners-category">푸드</div>
+              <div class="partners-category">패밀리레스토랑</div>
+              <div class="partners-category">생활</div>
+            </div>
+          </div>
         </div>
 
-        <!-- 모바일 전용 카테고리 -->
-        <div class="partners-categories partners-categories-mobile">
-          <div class="partners-category">헬스</div>
-          <div class="partners-category">실내/실외골프</div>
-          <div class="partners-category">필라테스</div>
-          <div class="partners-category">수영</div>
-
-          <div class="partners-category">사우나</div>
-          <div class="partners-category">스크린골프</div>
-          <div class="partners-category">카페</div>
-          <div class="partners-category">영화/생활</div>
-        </div>
       </div>
     </section>
 
@@ -961,12 +955,35 @@
 
         <div class="benefit-cards">
 
-          <!-- 이벤트 : PC 전용 -->
+          <!-- 이벤트 -->
           <a href="https://www.ikozen.com/event/event_list.html" class="benefit-card benefit-event">
             <div class="benefit-card-content">
               <h3>이벤트</h3>
-              <p>지금 아이코젠에서 진행하는<br>다양한 이벤트와 할인 소식</p>
+              <p class="benefit-desc-pc">
+                지금 아이코젠에서 진행하는<br>
+                다양한 이벤트와 할인 소식
+              </p>
+              <p class="benefit-desc-mobile">
+                다양한 이벤트와<br>
+                할인 소식
+              </p>
             </div>
+
+            <img src="./images/contents/benefit-event.png" alt="" class="benefit-card-object">
+          </a>
+
+          <!-- 캐시백 : 모바일 전용 -->
+          <a href="https://www.ikozen.com/center/center_search.html?page=1&amp;mode=center_list&amp;s_mate=&amp;s_grp=&amp;s_sido=&amp;s_gugun=&amp;s_kind=&amp;s_scoin=&amp;s_ecoin=&amp;s_keyfield=%EC%BA%90%EC%8B%9C%EB%B0%B1"
+            class="benefit-card benefit-cashback">
+            <div class="benefit-card-content">
+              <h3>캐시백</h3>
+              <p>
+                결제 금액의<br>
+                일부 환급
+              </p>
+            </div>
+
+            <img src="./images/contents/benefit-cashback.png" alt="" class="benefit-card-object">
           </a>
 
           <!-- 코젠 컬처 -->
@@ -982,6 +999,8 @@
                 테마 콘텐츠
               </p>
             </div>
+
+            <img src="./images/contents/benefit-culture.png" alt="" class="benefit-card-object">
           </a>
 
           <!-- 코젠 플레이 -->
@@ -997,6 +1016,8 @@
                 다양한 힐링 시설
               </p>
             </div>
+
+            <img src="./images/contents/benefit-play.png" alt="" class="benefit-card-object">
           </a>
 
         </div>
@@ -1052,12 +1073,12 @@
 
               <h2 class="benefit-banner-title">
                 친구에게 <span class="benefit-banner-orange">추천</span>하면<br>
-                나도 친구도 아이코인
+                나도 친구도 마일리지
               </h2>
 
               <!-- PC 설명 -->
               <p class="benefit-banner-desc benefit-banner-desc-pc">
-                초대 링크로 가입하면 두 사람 모두에게 아이코인이 적립됩니다.<br>
+                초대 링크로 가입하면 두 사람 모두에게 마일리지가 적립됩니다.<br>
                 <strong>지금 친구에게 공유해보세요!</strong>
               </p>
 
@@ -1094,17 +1115,67 @@
     </section>
 
     <!-- =========================
+     ABOUT iKOZEN
+========================= -->
+    <section class="about-kozen">
+      <div class="about-inner">
+
+        <div class="about-heading">
+          <span class="about-label">ABOUT iKozen</span>
+
+          <h2 class="about-title">
+            더 건강한 일상을<br class="about-mobile-break">
+            만들어가는 <span>아이코젠</span>
+          </h2>
+
+          <p class="about-description">
+            건강한 오늘부터 특별한 일상까지, 아이코젠이 당신의 워라밸을 함께합니다.
+          </p>
+        </div>
+
+        <div class="about-stats">
+
+          <!-- 이용 가능 시설 -->
+          <div class="about-stat about-facility">
+            <strong class="about-number" data-target="4000">4,000+</strong>
+            <span class="about-stat-label">이용 가능 시설</span>
+          </div>
+
+          <!-- 프랜차이즈 브랜드 -->
+          <div class="about-stat about-brand">
+            <strong class="about-number" data-target="50">50+</strong>
+            <span class="about-stat-label">프랜차이즈 브랜드</span>
+          </div>
+
+          <!-- 전체 회원 -->
+          <div class="about-stat about-member">
+            <strong class="about-number" data-target="500000">500,000+</strong>
+            <span class="about-stat-label">전체 회원</span>
+          </div>
+
+          <!-- 제휴 기업 -->
+          <div class="about-stat about-company">
+            <strong class="about-number" data-target="10000">10,000+</strong>
+            <span class="about-stat-label">제휴 기업</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
      EXTRA BENEFIT - 추가 혜택
 ========================= -->
     <section class="extra-benefit">
       <div class="extra-benefit-inner">
 
-        <div class="extra-benefit-heading">
+        <!--<div class="extra-benefit-heading">
           <span class="extra-benefit-label">EXTRA BENEFIT</span>
           <h2 class="extra-benefit-title">
             추가 <span>혜택</span>
           </h2>
-        </div>
+        </div>-->
 
         <div class="extra-benefit-viewport">
           <div class="extra-benefit-track">
@@ -1300,6 +1371,17 @@
           </a>
 
         </div>
+      </div>
+
+      <!-- 원격프로그램 : PC 전용 -->
+      <div class="floating-item floating-program">
+
+        <!-- 개발팀 연동 필요 : 기존 get_cs3() 기능 -->
+        <button type="button" class="floating-icon" aria-label="원격프로그램">
+          <img src="./images/contents/quick-program.png" alt="">
+          <span>원격프로그램</span>
+        </button>
+
       </div>
 
     </div>

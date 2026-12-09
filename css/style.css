@@ -105,7 +105,6 @@ select {
   position: relative;
 }
 
-
 .nav-list a {
   display: flex;
   align-items: center;
@@ -136,6 +135,11 @@ select {
 .nav-list a.active {
   color: var(--primary);
   border-bottom-color: var(--primary);
+}
+
+/* PC 퀵메뉴 서비스소개 아이콘 크기 조정 */
+.quick-menu-pc a:first-child img {
+  transform: scale(0.85);
 }
 
 /* =========================
@@ -404,7 +408,7 @@ select {
 .hero-copy {
   position: absolute;
   top: 20%;
-  left: max(calc((100% - 1150px) / 2), 20px);
+  left: calc(max((100% - 1150px) / 2, 20px) + 30px);
   width: auto;
   max-width: 500px;
   height: auto;
@@ -423,13 +427,11 @@ select {
 .hero-pagination {
   position: absolute;
   top: auto;
-  bottom: 148px;
-  right: max(calc((100% - 1150px) / 2), 20px);
+  bottom: 72px;
+  right: calc(max((100% - 1150px) / 2, 20px) + 35px);
   transform: none;
-
   display: flex;
   align-items: center;
-
   z-index: 5;
 }
 
@@ -463,10 +465,10 @@ select {
 .hero-navigation {
   display: flex;
   align-items: center;
-  gap: 6px;
 
-  height: 36px;
+  height: 44px;
   padding: 0 10px;
+  gap: 5px;
 
   border-radius: 30px;
   background: rgba(0, 0, 0, 0.45);
@@ -490,8 +492,8 @@ select {
 }
 
 .hero-controls button svg {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -501,7 +503,7 @@ select {
 
 /* 숫자 카운터 */
 .hero-counter {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -509,8 +511,8 @@ select {
 
 /* 독립된 원형 일시정지 버튼 */
 .hero-controls .hero-pause {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
 
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.45);
@@ -534,9 +536,8 @@ select {
 .hero-search-pc {
   position: absolute;
   bottom: 60px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1150px, calc(100% - 40px));
+  left: calc(max((100% - 1150px) / 2, 20px) + 40px);
+  width: calc(min(1150px, 100% - 40px) * 0.75 + 5px);
   z-index: 6;
 }
 
@@ -695,12 +696,7 @@ select {
 .membership {
   width: 100%;
   padding: 55px 0 65px;
-
-  background: linear-gradient(to bottom,
-      #fff 0%,
-      #fff 60%,
-      #f5f7f1 60%,
-      #f5f7f1 100%);
+  background: #fff;
 }
 
 .membership-inner {
@@ -906,7 +902,7 @@ select {
 
 .recommend {
   width: 100%;
-  padding: 35px 0 80px;
+  padding: 65px 0 80px;
   background: #f5f7f1;
 }
 
@@ -1121,7 +1117,10 @@ select {
 }
 
 .partners-button {
-  display: inline-flex;
+  display: flex;
+  width: 330px;
+  max-width: 100%;
+  box-sizing: border-box;
   justify-content: center;
   align-items: center;
   margin-top: 24px;
@@ -1143,43 +1142,107 @@ select {
   display: none;
 }
 
+/* 종목 무한 슬라이드 영역 */
 .partners-categories {
-  flex: 0 0 580px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  flex: 0 1 585px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
 }
 
-.partners-category {
+.partners-marquee {
+  width: 100%;
+  overflow: hidden;
+
+  -webkit-mask-image: linear-gradient(to right,
+      transparent,
+      #000 4%,
+      #000 96%,
+      transparent);
+
+  mask-image: linear-gradient(to right,
+      transparent,
+      #000 4%,
+      #000 96%,
+      transparent);
+}
+
+/* 슬라이드 트랙 */
+.partners-track {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 50px;
-  padding: 0 16px;
-  border: 1px solid #e2e2e2;
-  border-radius: 12px;
-  background: #fff;
+  gap: 12px;
+  width: max-content;
+  will-change: transform;
+}
+
+/* 종목 해시태그 */
+.partners-category {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  min-height: 56px;
+  padding: 0 25px;
+
+  border-radius: 50px;
+  background: #e8dfd3;
+
   color: #222;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
+/* 주황색 해시태그 */
 .partners-category::before {
-  content: "";
-  flex: 0 0 9px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #ff642d;
+  content: "#";
+  color: #ff642d;
+  font-weight: 700;
 }
 
-.partners-category-purple::before {
-  background: #974de0;
+/* 무한 슬라이드 애니메이션 */
+@keyframes partnersMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 6px));
+  }
 }
 
-.partners-categories-mobile {
-  display: none;
+/* 첫 번째 줄은 오른쪽 방향으로 이동 */
+.partners-marquee:first-child .partners-track {
+  animation-direction: reverse !important;
+}
+
+/* 애니메이션 감소 설정 대응 */
+@media (prefers-reduced-motion: reduce) {
+  .partners-track {
+    animation: none !important;
+  }
+
+  .partners-marquee {
+    width: 100%;
+    overflow: hidden;
+
+    -webkit-mask-image: linear-gradient(to right,
+        rgba(0, 0, 0, 0.4),
+        #000 2%,
+        #000 98%,
+        rgba(0, 0, 0, 0.4));
+
+    mask-image: linear-gradient(to right,
+        rgba(0, 0, 0, 0.4),
+        #000 2%,
+        #000 98%,
+        rgba(0, 0, 0, 0.4));
+  }
 }
 
 /* =========================
@@ -1222,19 +1285,23 @@ select {
   color: #ff642d;
 }
 
+/* 카드 전체 배치 */
 .benefit-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
+/* 개별 카드 디자인 */
 .benefit-card {
+  position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   min-width: 0;
-  min-height: 180px;
+  min-height: 260px;
   padding: 30px;
   border-radius: 24px;
+  overflow: hidden;
   color: #fff;
   text-decoration: none;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -1245,16 +1312,29 @@ select {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
+/* 배너별 배경색 */
 .benefit-event {
-  background: #ff642d;
+  background: #ff9060;
 }
 
 .benefit-culture {
-  background: #708b67;
+  background: #829d77;
 }
 
 .benefit-play {
   background: #9b70bd;
+}
+
+/* 캐시백 : PC에서는 숨김 */
+.benefit-cashback {
+  display: none;
+  background: #d9ad55;
+}
+
+/* 텍스트 영역 */
+.benefit-card-content {
+  position: relative;
+  z-index: 1;
 }
 
 .benefit-card h3 {
@@ -1270,6 +1350,17 @@ select {
   font-size: 17px;
   line-height: 1.4;
   word-break: keep-all;
+}
+
+/* 우측 하단 일러스트 */
+.benefit-card-object {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
 }
 
 /* =========================
@@ -1436,6 +1527,108 @@ select {
 }
 
 /* =========================
+   ABOUT iKOZEN - PC
+========================= */
+
+.about-kozen {
+  width: 100%;
+  padding: 50px 0 30px;
+  background: #fff;
+}
+
+.about-inner {
+  width: min(1150px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* 제목 영역 */
+.about-heading {
+  margin-bottom: 45px;
+}
+
+.about-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #ff642d;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.about-title {
+  margin: 0 0 12px;
+  color: #222;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -1px;
+}
+
+.about-title span {
+  color: #ff642d;
+}
+
+.about-description {
+  margin: 0;
+  color: #777;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* 모바일 전용 줄바꿈 */
+.about-mobile-break {
+  display: none;
+}
+
+/* 숫자 영역 */
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.25fr 1.1fr;
+}
+
+.about-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+
+/* 세로 구분선 */
+.about-stat+.about-stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 68px;
+  background: #ddd;
+}
+
+/* 숫자 */
+.about-number {
+  display: block;
+  color: #ff642d;
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 숫자 하단 설명 */
+.about-stat-label {
+  color: #777;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* =========================
    EXTRA BENEFIT - PC
 ========================= */
 
@@ -1455,7 +1648,7 @@ select {
   margin-bottom: 30px;
 }
 
-.extra-benefit-label {
+/* .extra-benefit-label {
   display: block;
   margin-bottom: 8px;
   color: #ff642d;
@@ -1474,7 +1667,7 @@ select {
 
 .extra-benefit-title span {
   color: #ff642d;
-}
+} */
 
 /* 슬라이더 */
 .extra-benefit-viewport {
@@ -1744,10 +1937,10 @@ select {
 /* 상담 메뉴 캡슐 */
 .floating-capsule {
   box-sizing: border-box;
-  width: 68px;
-  padding: 16px 7px;
+  width: 90px;
+  padding: 22px 8px;
   border: 1px solid #ccc;
-  border-radius: 40px;
+  border-radius: 50px;
   background: #fff;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
@@ -1760,6 +1953,12 @@ select {
 
 /* 가운데 구분선 */
 .floating-inquiry {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+}
+
+.floating-program {
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid #ccc;
@@ -1799,6 +1998,23 @@ select {
 
 .floating-icon:hover span {
   color: #ff642d;
+}
+
+@media (min-width: 769px) {
+
+  .floating-quick {
+    gap: 10px;
+  }
+
+  .floating-icon {
+    min-height: 52px;
+  }
+
+  .floating-icon img {
+    width: 30px;
+    height: 30px;
+  }
+
 }
 
 
@@ -1913,8 +2129,8 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 68px;
-  height: 68px;
+  width: 90px;
+  height: 90px;
   padding: 0;
   border: 1px solid #ccc;
   border-radius: 50%;
@@ -1927,8 +2143,8 @@ select {
 
 .floating-top svg {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
 }
 
 .floating-top:hover {
@@ -1962,6 +2178,37 @@ select {
 .recommend-viewport,
 .extra-benefit-viewport {
   touch-action: pan-y;
+}
+
+/* PC 중간 해상도 대응 */
+@media (min-width: 769px) and (max-width: 1150px) {
+
+  .desktop-nav {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    left: 0;
+  }
+
+  .nav-list a {
+    font-size: 15px;
+  }
+
+  .mega-column {
+    padding: 0 8px;
+  }
+
+  .mega-column a {
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .desktop-account a {
+    min-width: 70px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
 }
 
 /* =========================
