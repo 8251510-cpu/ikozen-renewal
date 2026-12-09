@@ -137,11 +137,6 @@ select {
   border-bottom-color: var(--primary);
 }
 
-/* PC 퀵메뉴 서비스소개 아이콘 크기 조정 */
-.quick-menu-pc a:first-child img {
-  transform: scale(0.85);
-}
-
 /* =========================
    PC 전체 드롭다운
 ========================= */
@@ -659,7 +654,11 @@ select {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #f6f6f9;
+  background: #f1f0f3;
+
+  border: 1px solid #d6d6d6;
+  border-radius: 50%;
+  box-sizing: border-box;
 
   transition: transform .2s ease;
 }
@@ -688,6 +687,12 @@ select {
 .quick-menu-item:hover .quick-menu-text {
   color: var(--primary);
 }
+
+/* PC 퀵메뉴 서비스소개 아이콘 크기 조정 */
+.quick-menu-pc a:first-child img {
+  transform: scale(0.85);
+}
+
 
 /* =========================
    MEMBERSHIP - PC
