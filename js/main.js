@@ -712,7 +712,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // 인스타그램 공유 방식 확인
   // 링크 복사 시 회원별 친구추천 URL 복사
 
-  const inviteUrl = "https://www.ikozen.com/";
+  const inviteUrl = "https://ikozen.com/member/join_step1.html";
 
   const kakaoShareButton = document.querySelector(".benefit-share-kakao");
   const instaShareButton = document.querySelector(".benefit-share-insta");
