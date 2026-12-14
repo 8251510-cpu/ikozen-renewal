@@ -229,15 +229,20 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 
-  /* PC 크기로 전환하면 모바일 메뉴 닫기 */
-
+  /* PC / 모바일 화면 전환 시 메뉴 초기화 */
   window.addEventListener("resize", function () {
+
+    if (window.innerWidth <= 768) {
+      closeMegaMenu();
+    }
+
     if (
       window.innerWidth > 768 &&
       mobileMenu.classList.contains("open")
     ) {
       closeMobileMenu();
     }
+
   });
 
 

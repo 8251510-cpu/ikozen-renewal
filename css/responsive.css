@@ -18,8 +18,9 @@
 
   /* 모바일 로고 크기 */
   .site-logo img {
-    width: 45px;
+    width: 40px;
     height: auto;
+    object-fit: contain;
   }
 
   .header-inner {
@@ -86,13 +87,6 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-  }
-
-  d .mobile-login-btn img {
-    display: block;
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
   }
 
   /* 로그인 상태 - 로그아웃 아이콘 */
@@ -481,7 +475,6 @@
    QUICK MENU - MOBILE
 ========================= */
 
-
   .quick-menu {
     padding: 10px 0 15px;
   }
@@ -520,6 +513,16 @@
   .quick-menu-text {
     font-size: 13px;
     white-space: nowrap;
+  }
+
+  /* 퀵메뉴 모바일 호버 모션 제거 */
+  .quick-menu-circle {
+    transition: none;
+  }
+
+  .quick-menu-item:hover .quick-menu-circle,
+  .quick-menu-item:active .quick-menu-circle {
+    transform: none;
   }
 
 
@@ -740,6 +743,16 @@
     font-size: 12px;
   }
 
+  /* 추천시설 모바일 이미지 확대 효과 제거 */
+.recommend-image img {
+  transition: none;
+}
+
+.recommend-card:hover .recommend-image img,
+.recommend-card:active .recommend-image img {
+  transform: none;
+}
+
   /* =========================
    PARTNERS - MOBILE
 ========================= */
@@ -834,6 +847,17 @@
    BENEFIT - MOBILE
 ========================= */
 
+  /* 모바일 회원혜택 카드 움직임 제거 */
+  .benefit-card {
+    transition: none;
+  }
+
+  .benefit-card:hover,
+  .benefit-card:active {
+    transform: none;
+    box-shadow: none;
+  }
+
   .benefit {
     padding: 40px 0 20px;
   }
@@ -861,9 +885,8 @@
     gap: 10px;
   }
 
-  /* 모바일에서는 이벤트와 캐시백 모두 표시 */
-  .benefit-event,
-  .benefit-cashback {
+  /* 모바일 코젠 플레이 노출 */
+  .benefit-play {
     display: flex;
   }
 
@@ -1218,6 +1241,10 @@
     position: static;
     margin-top: 25px;
     font-size: 13px;
+  }
+
+  .footer-cs::before {
+    display: none;
   }
 
   /* =========================
