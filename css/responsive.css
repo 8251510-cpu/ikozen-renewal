@@ -662,6 +662,15 @@
     line-height: 1;
   }
 
+  /* 모바일 전용 제목 노출 */
+  .title-pc {
+    display: none;
+  }
+
+  .title-mobile {
+    display: inline;
+  }
+
 
   /* =========================
    RECOMMEND - MOBILE
@@ -744,14 +753,14 @@
   }
 
   /* 추천시설 모바일 이미지 확대 효과 제거 */
-.recommend-image img {
-  transition: none;
-}
+  .recommend-image img {
+    transition: none;
+  }
 
-.recommend-card:hover .recommend-image img,
-.recommend-card:active .recommend-image img {
-  transform: none;
-}
+  .recommend-card:hover .recommend-image img,
+  .recommend-card:active .recommend-image img {
+    transform: none;
+  }
 
   /* =========================
    PARTNERS - MOBILE

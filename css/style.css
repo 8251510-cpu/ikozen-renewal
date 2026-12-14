@@ -713,6 +713,15 @@ select {
   margin-bottom: 40px;
 }
 
+/* PC / 모바일 제목 구분 */
+.title-pc {
+  display: inline;
+}
+
+.title-mobile {
+  display: none;
+}
+
 .membership-label {
   display: block;
   margin-bottom: 10px;
@@ -1143,11 +1152,11 @@ select {
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
-  transition: background .2s ease;
+  transition: opacity .2s ease;
 }
 
 .partners-button:hover {
-  background: #e95320;
+  opacity: .80;
 }
 
 .partners-button-arrow {
@@ -1527,11 +1536,11 @@ select {
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: opacity .2s ease;
 }
 
 .benefit-share-copy:hover {
-  background: #e95320;
+  opacity: .80;
 }
 
 /* 모바일 전용 설명 숨김 */
