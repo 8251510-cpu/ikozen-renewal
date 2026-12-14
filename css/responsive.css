@@ -481,6 +481,7 @@
    QUICK MENU - MOBILE
 ========================= */
 
+
   .quick-menu {
     padding: 10px 0 15px;
   }
@@ -504,51 +505,21 @@
     gap: 8px;
   }
 
-  /* 모바일 원형 배경 */
   .quick-menu-circle {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
   }
 
-  /* 모바일 아이콘 */
   .quick-menu-circle img {
-    width: 38px;
-    height: 38px;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
   }
 
   /* 모바일 메뉴명 */
   .quick-menu-text {
     font-size: 13px;
     white-space: nowrap;
-  }
-
-  /* A안 : 1번째 - 기존 디자인 */
-  .quick-menu-mobile> :nth-child(1) .quick-menu-circle {
-    background: #f1f0f3;
-    border: none;
-  }
-
-  /* B안 : 2번째 - 회색 배경 + 회색 테두리 */
-  .quick-menu-mobile> :nth-child(2) .quick-menu-circle {
-    background: #f1f0f3;
-    border: 1px solid #d6d6d6;
-  }
-
-  /* C안 : 3번째 - 연한 주황색 배경 + 테두리 */
-  .quick-menu-mobile> :nth-child(3) .quick-menu-circle {
-    background: #fff0e8;
-    border: 1px solid #f5c8b0;
-  }
-
-  /* D안 : 4~5번째 - 흰색 배경 + 테두리 없음 */
-  .quick-menu-mobile> :nth-child(n+4) .quick-menu-circle {
-    background: #ffffff;
-    border: none;
-  }
-
-  /* D안 : 아이콘 이미지 1.3배 확대 */
-  .quick-menu-mobile> :nth-child(n+4) .quick-menu-circle img {
-    transform: scale(1.3);
   }
 
 
